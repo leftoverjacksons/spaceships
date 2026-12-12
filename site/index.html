@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TMBSPACESHIPS claim ledger</title>
-<meta name="claude:search" content="An investigation workspace for the posts of one X account: a searchable archive of about 1,500 posts beside a ledger of claims extracted from them. Each claim is linked to its source posts and given a verdict, notes and sources. Works like a fact-checking desk or research notebook.">
+<meta name="claude:search" content="An investigation workspace for the posts of one X account: a searchable archive of about 1,500 posts and their photos beside a ledger of claims extracted from them. Each claim is linked to its source posts and given a verdict, notes and sources. Works like a fact-checking desk or research notebook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,7 @@ header{background:var(--band);color:#fff}
 header .wrap{padding-top:32px;padding-bottom:28px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
 header h1{font-size:clamp(32px,5vw,50px)}
 header p{margin:10px 0 0;color:#c9d3ee;max-width:62ch}
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .fig b{display:block;font:700 34px/1 "Red Hat Display",sans-serif}
 .fig span{font-size:13px;color:#c9d3ee}
 .vbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#1d3266;margin-top:14px}
@@ -50,6 +50,8 @@ section.col{background:var(--panel);border:1px solid var(--line);border-radius:1
 .tw{padding:14px 16px;border-bottom:1px solid var(--line)}
 .tw.hit{background:var(--accs)}
 .tw p{margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ph{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.ph button{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:0;background:var(--bg)}.ph img{display:block;height:120px;width:auto;max-width:100%;object-fit:cover}
+#lb{position:fixed;inset:0;background:rgba(5,10,25,.88);display:none;place-items:center;padding:16px;z-index:11}#lb.on{display:grid}#lb img{max-width:100%;max-height:calc(100vh - 90px);border-radius:6px;background:#fff}#lb div{color:#fff;font-size:14px;margin-top:8px;text-align:center}
 .tw mark{background:#ffe08a;color:#000;border-radius:2px}
 .tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
 .tag.c{background:var(--acc);border-color:var(--acc);color:#fff;cursor:pointer}
@@ -69,7 +71,7 @@ section.col{background:var(--panel);border:1px solid var(--line);border-radius:1
 footer{font-size:13px;color:var(--mute)}
 footer .wrap{padding-bottom:32px}
 @media(max-width:900px){header .wrap,main.wrap{grid-template-columns:minmax(0,1fr)}.list{max-height:none}}
-@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}.fig b{font-size:26px}}
+@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig b{font-size:26px}}
 </style>
 </head>
 <body>
@@ -83,13 +85,14 @@ footer .wrap{padding-bottom:32px}
       <div class="fig"><b id="fT">…</b><span>posts in archive</span></div>
       <div class="fig"><b id="fC">0</b><span>claims logged</span></div>
       <div class="fig"><b id="fR">0</b><span>resolved</span></div>
+      <div class="fig"><b id="fP">…</b><span>posts with photos</span></div>
     </div>
     <div class="vbar" id="vbar"></div>
     <div class="vleg" id="vleg"></div>
   </div>
 </div></header>
 <div class="src"><div class="wrap">
-  Source: Internet Archive item <a href="https://archive.org/details/tmbspaceships">tmbspaceships</a> (a scraped capture uploaded 18 Mar 2026, covering Nov 2022 to 27 Feb 2026), parsed from its OCR text. The capture lists 1,645 posts; this view recovered the ones whose header survived OCR. Wording can contain OCR errors, so check quotes against the original on X with the “Find on X” link before citing them. Posts after Feb 2026 are not included.
+  Source: Internet Archive item <a href="https://archive.org/details/tmbspaceships">tmbspaceships</a> (a scraped capture uploaded 18 Mar 2026, covering Nov 2022 to 27 Feb 2026), parsed from its OCR text. Photos (534 images on 485 posts) were extracted from the PDF itself and re-encoded as WebP. The capture lists 1,645 posts; this view recovered the ones whose header survived OCR. Wording can contain OCR errors, so check quotes against the original on X with the “Find on X” link before citing them. Posts after Feb 2026 are not included.
 </div></div>
 <main class="wrap">
   <section class="col" aria-labelledby="h-tw">
@@ -103,6 +106,7 @@ footer .wrap{padding-bottom:32px}
         <select id="kind" aria-label="Post type"><option value="">Posts and replies</option><option value="o">Posts only</option><option value="r">Replies only</option></select>
         <select id="ord" aria-label="Order"><option value="n">Newest first</option><option value="o">Oldest first</option></select>
         <label class="meta"><input type="checkbox" id="onlyC" style="min-height:auto"> Only with claims</label>
+        <label class="meta"><input type="checkbox" id="onlyP" style="min-height:auto"> Only with photos</label>
       </div>
       <div class="meta" id="tmeta">Loading archive…</div>
     </div>
@@ -144,6 +148,7 @@ footer .wrap{padding-bottom:32px}
     </div>
   </form>
 </div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><figure style="margin:0"><img id="lbi" alt=""><div id="lbc"></div></figure></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -155,18 +160,21 @@ const KM=Object.fromEntries(K);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtD=d=>{if(!d)return"undated";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})};
-let T=[],TI={},C=[],shown=40,db=null,edId=null;
+let M={},T=[],TI={},C=[],shown=40,db=null,edId=null;
 const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)};
 
 $("cv").innerHTML+=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
 $("eV").innerHTML=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
 $("eK").innerHTML=K.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join("");
 
+const PB={};
+const pic=f=>{const n=parseInt(f,10),b=String(Math.floor((n-1)/50)).padStart(2,"0");PB[b]??=fetch("pb/p"+b+".json").then(r=>r.json()).catch(()=>({}));return PB[b].then(m=>{const u=m[f];return typeof u=="string"&&u.startsWith("data:image/webp;base64,")?u:null})};
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;io.unobserve(el);pic(el.dataset.src).then(u=>{if(u)el.src=u})}},{rootMargin:"300px"});
 const claimsFor=i=>C.filter(c=>(c.tweets||[]).includes(i));
 
 function renderTweets(reset){
   if(reset)shown=40;
-  const raw=$("q").value.trim(),yr=$("yr").value,kind=$("kind").value,onlyC=$("onlyC").checked;
+  const raw=$("q").value.trim(),yr=$("yr").value,kind=$("kind").value,onlyC=$("onlyC").checked,onlyP=$("onlyP").checked;
   let L=T,terms=[];
   const m=raw.match(/^#(\d+)$/);
   if(m)L=T.filter(t=>t.i==+m[1]);
@@ -174,6 +182,7 @@ function renderTweets(reset){
     terms=raw.toLowerCase().split(/\s+/).filter(Boolean);
     L=T.filter(t=>(!yr||(t.d||"").startsWith(yr))&&(!kind||(kind=="r"?t.r:!t.r))&&terms.every(w=>t.t.toLowerCase().includes(w)));
   }
+  if(onlyP)L=L.filter(t=>M[t.i]);
   if(onlyC){const s=new Set(C.flatMap(c=>c.tweets||[]));L=L.filter(t=>s.has(t.i))}
   L=[...L].sort((a,b)=>{const x=(a.d||"")<(b.d||"")?-1:(a.d||"")>(b.d||"")?1:a.i-b.i;return $("ord").value=="n"?-x:x});
   $("tmeta").textContent=`${L.length.toLocaleString()} of ${T.length.toLocaleString()} posts`;
@@ -181,10 +190,11 @@ function renderTweets(reset){
   const html=L.slice(0,shown).map(t=>{
     const cs=claimsFor(t.i),q=encodeURIComponent(`from:TMBSPACESHIPS "${t.t.split(" ").slice(0,7).join(" ")}"`);
     return `<article class="tw${m?" hit":""}" id="t${t.i}"><div class="row meta"><b>#${t.i}</b><span>${esc(fmtD(t.d))}</span>${t.r?`<span>replying to ${esc(t.r)}</span>`:""}${t.a?`<span class="tag">repost of @${esc(t.a)}</span>`:""}</div>
-<p>${t.t?hl(t.t):'<span class="meta">(no text recovered: likely media only)</span>'}</p>
+<p>${t.t?hl(t.t):M[t.i]?"":'<span class="meta">(no text recovered)</span>'}</p>${M[t.i]?`<div class="ph">${M[t.i].map(f=>`<button type="button" data-img="${esc(f)}" data-t="${t.i}" aria-label="Open photo"><img data-src="${esc(f)}" alt="Photo attached to post ${t.i}"></button>`).join("")}</div>`:""}
 <div class="row">${cs.map(c=>`<span class="tag c" data-c="${esc(c.id)}" title="${esc(c.statement)}"><span class="dot" style="background:#fff"></span>${esc(VM[c.verdict]?.[1]||"Open")}</span>`).join("")}
 <button class="s" data-log="${t.i}" type="button">Log claim</button><a class="meta" href="https://x.com/search?q=${q}&f=live">Find on X</a></div></article>`}).join("");
   $("tws").innerHTML=(html||'<div class="empty">No posts match.</div>')+(L.length>shown?`<button class="more" id="more" type="button">Show 40 more</button>`:"");
+  document.querySelectorAll("#tws img[data-src]").forEach(el=>io.observe(el));
 }
 
 function renderClaims(){
@@ -231,10 +241,12 @@ $("ed").addEventListener("transitionend",()=>{});
 const resetDel=()=>{$("eDel").dataset.arm="";$("eDel").textContent="Delete"};
 $("eX").addEventListener("click",()=>{closeEd();resetDel()});
 $("ed").addEventListener("click",e=>{if(e.target.id=="ed"){closeEd();resetDel()}});
-document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("ed").classList.contains("on")){closeEd();resetDel()}});
+$("lb").addEventListener("click",()=>$("lb").classList.remove("on"));
+document.addEventListener("keydown",e=>{if(e.key=="Escape")$("lb").classList.remove("on");if(e.key=="Escape"&&$("ed").classList.contains("on")){closeEd();resetDel()}});
 
 const openClaim=id=>{const c=C.find(x=>x.id==id);if(c){resetDel();openEd(c)}};
 $("tws").addEventListener("click",e=>{
+  const im=e.target.closest("[data-img]");if(im){$("lbi").removeAttribute("src");pic(im.dataset.img).then(u=>{if(u)$("lbi").src=u});$("lbc").textContent="Post #"+im.dataset.t+" · "+fmtD(TI[im.dataset.t]?.d)+" · click anywhere to close";$("lb").classList.add("on");return}
   const b=e.target.closest("[data-log]");if(b){resetDel();openEd(null,+b.dataset.log);return}
   const c=e.target.closest("[data-c]");if(c){openClaim(c.dataset.c);return}
   if(e.target.id=="more"){shown+=40;renderTweets()}
@@ -242,16 +254,16 @@ $("tws").addEventListener("click",e=>{
 $("cls").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c)openClaim(c.dataset.c)});
 $("cls").addEventListener("keydown",e=>{if(e.key=="Enter"){const c=e.target.closest("[data-c]");if(c)openClaim(c.dataset.c)}});
 $("newC").addEventListener("click",()=>{resetDel();openEd(null)});
-["q","yr","kind","ord","onlyC"].forEach(id=>$(id).addEventListener(id=="q"?"input":"change",()=>renderTweets(true)));
+["q","yr","kind","ord","onlyC","onlyP"].forEach(id=>$(id).addEventListener(id=="q"?"input":"change",()=>renderTweets(true)));
 ["cq","cv"].forEach(id=>$(id).addEventListener(id=="cq"?"input":"change",renderClaims));
 $("cpy").addEventListener("click",async()=>{
   const md="# @TMBSPACESHIPS claim ledger\n\n"+C.map(c=>`## ${c.statement}\n- Verdict: ${VM[c.verdict]?.[1]||"Open"}\n- Category: ${KM[c.category]||"Other"}\n- Source posts: ${(c.tweets||[]).map(i=>`#${i} (${TI[i]?.d||"?"})`).join(", ")}\n`+(c.tweets||[]).map(i=>TI[i]?`> ${TI[i].t}\n`:"").join("")+(c.notes?`\n${c.notes}\n`:"")+(c.sources?`\nEvidence:\n${c.sources.split("\n").map(s=>"- "+s).join("\n")}\n`:"")).join("\n");
   try{await navigator.clipboard.writeText(md);toast("Ledger copied")}catch{toast("Copy was refused by the browser")}
 });
 
-fetch("tweets.json").then(r=>r.json()).then(d=>{
+Promise.all([fetch("tweets.json").then(r=>r.json()),fetch("media.json").then(r=>r.json()).catch(()=>({}))]).then(([d,m])=>{M=m;
   T=d;TI=Object.fromEntries(d.map(t=>[t.i,t]));
-  $("fT").textContent=d.length.toLocaleString();
+  $("fT").textContent=d.length.toLocaleString();$("fP").textContent=Object.keys(m).length.toLocaleString();
   const ys=[...new Set(d.map(t=>(t.d||"").slice(0,4)).filter(Boolean))].sort().reverse();
   $("yr").innerHTML+=ys.map(y=>`<option>${y}</option>`).join("");
   renderTweets(true);renderClaims();

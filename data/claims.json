@@ -1,0 +1,162 @@
+[
+ {
+  "id": "seed01",
+  "category": "bio",
+  "created": 1797105100000,
+  "notes": "Verdict: unverifiable, and the account's own dates do not fit it well.\n\nService limits: 10 U.S.C. 633-636 cap active commissioned service at 28 years for O-5, 30 for O-6 and O-7, 35 for O-8 (or 5 years in grade), 38 for O-9 and 40 for O-10. Under 10 U.S.C. 637a (since Dec 2016), designated specialists can serve to 40 years of total active service. USAF enlisted high-year tenure tops out at 30 years.\n\nInternal timeline: the account says it was commissioned as a 2nd Lt in 1991 (#336) and had been 'away 5 years' in Apr 2025 (#333), so it left around 2020. That gives at most about 29 commissioned years. Reaching 38 years of total active service would need about 9 years of prior enlisted service (from around 1982), plus about 29 commissioned years at O-6 or above. The account does not describe such a career.\n\nIdentity: the account has never been publicly identified. Press speculation links it to Maj. Gen. (ret.) W. Neil McCasland, missing since 27 Feb 2026, the date of the archive's last posts. Per Fear & Wine (Dec 2026), the account later denied being McCasland. Unconfirmed.",
+  "sources": "https://archive.org/details/tmbspaceships\nhttps://www.law.cornell.edu/uscode/text/10/633\nhttps://www.law.cornell.edu/uscode/text/10/636\nhttps://www.law.cornell.edu/uscode/text/10/637a\nhttps://www.fearandwine.com/post/tmbspaceships-update-limitations-on-nature",
+  "statement": "The author is a retired USAF officer with 38 years of active duty, a PhD engineer, with service at AFIT, AETC and AFMC (account bio).",
+  "tweets": [
+   336,
+   333
+  ],
+  "updated": 1797106000000,
+  "verdict": "unv"
+ },
+ {
+  "id": "seed02",
+  "category": "bio",
+  "created": 1797105100001,
+  "notes": "Lead: AFRL is a research lab rather than a teaching institution; check AFRL/AFIT course catalogs for any such course. Unverifiable unless course records or a named colleague surface.",
+  "sources": "",
+  "statement": "The author taught classes on both gravitation and anti-gravity engineering at AFRL.",
+  "tweets": [
+   298
+  ],
+  "updated": 1797105100001,
+  "verdict": "open"
+ },
+ {
+  "id": "seed03",
+  "category": "bio",
+  "created": 1797105100002,
+  "notes": "Verdict: contradicted on the Air Force 2025 role; working with him at AFRL and the 'fixer' description are unverifiable.\n\nEastlund's documented career: MIT BS 1960; Columbia PhD (plasma physics) 1965; US Atomic Energy Commission fusion office from 1968; co-founded Fusion Systems Corp. 1974; VP at BDM 1979; then ARCO, where his ionospheric-heating patent was US 4,686,605 (1987). He later founded Production Technologies International (1987) and Eastlund Scientific Enterprises (1996), and died in 2007. No Air Force or AFRL employment appears in the record.\n\nAir Force 2025 (1996) was an Air University study ordered by Gen. Fogleman. It was led by Col. Joseph A. Engelbrecht Jr. under Lt. Gen. Jay W. Kelley. No source names Eastlund in any role.\n\nCaveat: the search for Air Force contracts with Eastlund's company was thin.",
+  "sources": "https://en.wikipedia.org/wiki/Bernard_Eastlund\nhttps://www.airandspaceforces.com/article/1296study/",
+  "statement": "The author worked with Bernard Eastlund at AFRL, and Eastlund was a program director / 'fixer' for covert Air Force programs.",
+  "tweets": [
+   433
+  ],
+  "updated": 1797106100002,
+  "verdict": "con"
+ },
+ {
+  "id": "seed04",
+  "category": "hist",
+  "created": 1797105100003,
+  "notes": "Verdict: contradicted on the checkable parts (NASA ownership and RP-1 production). The anti-gravity sighting itself is untestable.\n\nOwnership chain: Army (Bluebonnet Ordnance Plant, 1942), then Air Force (Plant 66, 1952), then Navy (1966; NAVAIR owner from 1973). In 1991 the site was Navy-owned and operated by Hercules (1978-95) as a solid-propellant rocket-motor plant (Shrike, Sparrow, Phoenix, Sidewinder). It closed in 1995. Earlier operators were Phillips, Astrodyne and Rocketdyne. No source mentions NASA ownership or RP-1 (kerosene) production.\n\nThe land passed to the City of McGregor; Beal Aerospace tested there until 2000. SpaceX has leased from the city since 2003 (now about 4,300 acres) and holds a purchase option. No source found confirms it was exercised, so 'SpaceX owns it' is unverified; 'SpaceX operates it' is accurate.",
+  "sources": "https://www.epa.gov/sites/production/files/documents/success_story_mcgregor.pdf\nhttps://blogs.baylor.edu/texascollection/2019/07/15/rockets-with-roots-in-mcgregor-texas\nhttps://en.wikipedia.org/wiki/Bluebonnet_Ordnance_Plant\nhttps://www.tpr.org/technology-entrepreneurship/2021-07-12/elon-musk-announces-expansion-to-mcgregor-texas-facility-on-twitter",
+  "statement": "In 1991 the author followed a spherical anti-gravity vehicle to the McGregor, Texas RP-1 production plant, then NASA-owned and now owned by SpaceX.",
+  "tweets": [
+   336
+  ],
+  "updated": 1797106100001,
+  "verdict": "con"
+ },
+ {
+  "id": "seed05",
+  "category": "hist",
+  "created": 1797105100004,
+  "notes": "Verdict: contradicted.\n\nMomentum wheels were openly flown and published decades before 1994. RCA's US patent 4,071,211 (filed 1976, granted 1978) describes RCA SATCOM I/II as bias-momentum geosynchronous satellites using a pitch-axis wheel, and names the NASA/NOAA ITOS weather satellites as momentum-biased. Hubble launched in 1990 with four reaction wheel assemblies, a design published openly in 1982 (J. Guidance & Control). 1960s NASA reports analyse wheels for Nimbus and OAO.\n\nNo record of an NSA classification or a 1994 'authorization' was found. The '1953' date cannot refer to satellites, since none existed before Sputnik in 1957.",
+  "sources": "https://patents.google.com/patent/US4071211\nhttps://asd.gsfc.nasa.gov/archive/hubble/technology/pcs.html\nhttps://ui.adsabs.harvard.edu/abs/1982JGCD....5..403D/abstract",
+  "statement": "Momentum wheels were classified until a 1994 NSA authorization allowed their use on satellites for station keeping.",
+  "tweets": [
+   371
+  ],
+  "updated": 1797106100000,
+  "verdict": "con"
+ },
+ {
+  "id": "seed06",
+  "category": "phys",
+  "created": 1797105100005,
+  "notes": "Verdict: contradicted. The claim fails on units, energy and timing.\n\n1) Units: MW measures power. 'MW per trip' and 'MW per hour' are malformed.\n2) King Air 350: it burns about 360-940 lb/h (AOPA and broker figures). At 43 MJ/kg for Jet-A that is about 2-5 MW of fuel heat. Read as 20-25 MWh per trip, it equals 1.7-2.1 t of fuel, which is plausible only for a long flight.\n3) Orbit: about 33 MJ/kg of specific orbital energy means a 10-30 t vehicle needs 330-990 GJ (92-275 MWh) before losses. Delivering that in 10-60 s takes 5.5-99 GW, which is 400-6,600 times 15 MW. At 100% efficiency, 15 MW for 60 s puts only about 27 kg into orbit, and 15 MW for a full hour only about 1.6 t.\n4) Reaching 7.8 km/s in 10-60 s means 13-80 g.",
+  "sources": "https://www.aopa.org/news-and-media/all-news/2014/september/08/t_ql",
+  "statement": "A King Air 350 'burns 20 to 25 megawatts per trip'; a 40 x 10 ft anti-gravity vehicle needs under 15 MW per hour to reach orbit in seconds.",
+  "tweets": [
+   480
+  ],
+  "updated": 1797106000003,
+  "verdict": "con"
+ },
+ {
+  "id": "seed07",
+  "category": "prog",
+  "created": 1797105100006,
+  "notes": "Aurora is a long-rumored, officially unacknowledged aircraft. Lead: no public record is expected; likely unverifiable unless corroborated by an independent named source.",
+  "sources": "",
+  "statement": "The author was a standing IG over the 'Aurora' program, tried to kill it before a fatality, and was removed for criticism.",
+  "tweets": [
+   547,
+   546
+  ],
+  "updated": 1797105100006,
+  "verdict": "open"
+ },
+ {
+  "id": "seed08",
+  "category": "prog",
+  "created": 1797105100007,
+  "notes": "Likely unverifiable. Note the internal timeline: the author claims commissioning as a junior officer around 1991 (#336), during Bush's presidency.",
+  "sources": "",
+  "statement": "The author was present when President G. H. W. Bush was read in to the program, and Bush paid little attention.",
+  "tweets": [
+   424
+  ],
+  "updated": 1797105100007,
+  "verdict": "open"
+ },
+ {
+  "id": "seed09",
+  "category": "bio",
+  "created": 1797105100008,
+  "notes": "Verdict: unverifiable. No supporting evidence was found, and parts of the claim are implausible.\n\nA real 2011 plasma-antenna textbook exists: Theodore R. Anderson, Plasma Antennas (Artech House, 2011, ISBN 978-1-60807-143-2; 2nd ed. 2021). It was openly published and widely held, so it was not enjoined. Anderson and Alexeff's US patent 8,077,094 (Dec 2011) uses a heated tungsten filament and does not mention thorium. Thoriated-tungsten cathodes are ordinary, unclassified vacuum-tube technology.\n\nA legal route exists: injunctions over Atomic Energy Act Restricted Data (42 U.S.C. 2280), as in US v. Progressive (1979). That route covers nuclear-weapon and special-nuclear-material information, and such a case would leave a public court record. No court record or press coverage of a 2011 DOE injunction against a textbook was found.",
+  "sources": "https://en.wikipedia.org/wiki/Plasma_antenna\nhttps://patents.google.com/patent/US8077094\nhttps://firstamendment.mtsu.edu/article/united-states-v-progressive-inc-w-d-wis/",
+  "statement": "The author wrote a textbook in 2011 on incandescently heated (plasma) antennas; USAF approved it but DOE placed an injunction on publication.",
+  "tweets": [
+   376,
+   701
+  ],
+  "updated": 1797106000001,
+  "verdict": "unv"
+ },
+ {
+  "id": "seed10",
+  "category": "prog",
+  "created": 1797105100009,
+  "notes": "Verdict: contradicted by the official US record of the period.\n\nCongressional Record, 24 Sep 1997 (H7828): of Yamantau, 'We do not know what it is for. We have asked the Russians; they have not given any response.' The member also records that Russia's explanations kept changing. Senior Russian officials, including Atomic Energy Minister Mikhailov, said they could not discuss it.\n\nThe FY1998 House defense authorization cited Russian 'deception and denial' about the site and demanded full access for a US delegation, which implies none had been granted. In Apr 1997 the Pentagon said the US did not understand the site's purpose.\n\nCooperative Threat Reduction work centred on dismantlement and material security, and GAO reported repeated Russian refusals of site access even there. A private visit cannot be ruled out, but an open, explained tour conflicts with this record.",
+  "sources": "https://www.govinfo.gov/link/crec/143/H/7828\nhttps://commdocs.house.gov/committees/security/has274010.000/has274010_1.htm\nhttps://en.wikipedia.org/wiki/Mount_Yamantau\nhttps://jamestown.org/u-s-government-puzzled-but-not-worried-about-russian-bunkers",
+  "statement": "The author visited Yamantau (Russia) during the Threat Reduction program and was told openly about an artificial short-half-life radioactive element program.",
+  "tweets": [
+   180
+  ],
+  "updated": 1797106000002,
+  "verdict": "con"
+ },
+ {
+  "id": "seed11",
+  "category": "other",
+  "created": 1797105100010,
+  "notes": "Verdict: unverifiable. The available guidance points against the claim, but no source addresses Block 13 and classified awards directly.\n\nThe DD-214 is an unclassified document, and Block 13 lists all federally recognized decorations without abbreviations. Army AR 600-8-22 (2025) requires award citations to contain no classified information and keeps classified supporting documents out of the unclassified record, replacing them with a memorandum for record. That implies the award name is entered normally. No instruction to enter '(CLASSIFIED)' was found.\n\nNot reviewed: the 2022 reissue of DoDI 1336.01, AR 635-8 and the Air Force DD-214 instructions. A service-specific practice cannot be fully excluded.",
+  "sources": "https://www.esd.whs.mil/Portals/54/Documents/DD/issuances/dodi/133601p.pdf\nhttps://www.armywriter.com/AR600-8-22.pdf\nhttps://home.army.mil/bragg/6717/0561/4438/DD-214_INFORMATION_SHEET.pdf",
+  "statement": "Classified medal citations appear as the word 'CLASSIFIED' in Block 13 (Decorations) of the DD-214.",
+  "tweets": [
+   616
+  ],
+  "updated": 1797106100003,
+  "verdict": "unv"
+ },
+ {
+  "id": "seed12",
+  "category": "prog",
+  "created": 1797105100011,
+  "notes": "Verdict on the history: unverifiable, as no evidence was found. The physics is extreme and conflicts with the account's own figures.\n\nCovering 54.6 million km (the closest-ever approach; the average distance is about 225 million km) in 8 h means an average speed of about 1,896 km/s, or 0.63% of the speed of light. Accelerating for half the trip and braking for the other half needs about 27 g and peaks near 3,790 km/s. That is about 7.2 TJ/kg of kinetic energy at peak.\n\nFor a 20 t vehicle this means 3.6e16-2.9e17 J, roughly 10 TW averaged over 8 h. The account's 15 MW (#480) for 8 h supplies only 4.3e11 J, which is 83,000-670,000 times too little. Claims #373 and #480 cannot both be true.",
+  "sources": "",
+  "statement": "A 1994 DOD/DOE anti-gravity spacecraft design reduced travel time to Mars to under 8 hours.",
+  "tweets": [
+   373,
+   480
+  ],
+  "updated": 1797106000004,
+  "verdict": "unv"
+ }
+]
