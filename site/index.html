@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMBSPACESHIPS claim ledger</title>
+<meta name="claude:search" content="An investigation workspace for the posts of one X account: a searchable archive of about 1,500 posts beside a ledger of claims extracted from them. Each claim is linked to its source posts and given a verdict, notes and sources. Works like a fact-checking desk or research notebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f7,#070f26);--panel:light-dark(#fff,#0f1a38);--ink:light-dark(#0d1530,#e7ebf5);--mute:light-dark(#56607a,#9aa4bf);
+--line:light-dark(#d9deea,#1f2b4f);--band:#0b1f4b;--acc:#e0115f;--accs:light-dark(#fde6ef,#3a0e24);
+--v-open:light-dark(#8a93a8,#6c7590);--v-inv:#3b82f6;--v-sup:#16a34a;--v-part:#d97706;--v-con:#e0115f;--v-unv:#7c3aed}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.s{min-height:36px;padding:0 12px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+textarea{width:100%;resize:vertical}
+header{background:var(--band);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:32px;padding-bottom:28px;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+header h1{font-size:clamp(32px,5vw,50px)}
+header p{margin:10px 0 0;color:#c9d3ee;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fig b{display:block;font:700 34px/1 "Red Hat Display",sans-serif}
+.fig span{font-size:13px;color:#c9d3ee}
+.vbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#1d3266;margin-top:14px}
+.vbar i{display:block;height:100%}
+.vleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:#c9d3ee;margin-top:8px}
+.vleg em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.src{background:var(--accs);border-bottom:1px solid var(--line);font-size:14px}
+.src .wrap{padding-top:10px;padding-bottom:10px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding-top:20px;padding-bottom:40px;align-items:start}
+section.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hd{padding:16px 16px 12px;border-bottom:1px solid var(--line);display:grid;gap:10px}
+.hd h2{font-size:24px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row input[type=search]{flex:1 1 200px}
+.meta{font-size:13px;color:var(--mute)}
+.list{max-height:calc(100vh - 140px);overflow:auto}
+.tw{padding:14px 16px;border-bottom:1px solid var(--line)}
+.tw.hit{background:var(--accs)}
+.tw p{margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tw mark{background:#ffe08a;color:#000;border-radius:2px}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.tag.c{background:var(--acc);border-color:var(--acc);color:#fff;cursor:pointer}
+.cl{padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer}
+.cl:hover{background:var(--bg)}
+.cl h3{font:600 16px/1.35 "Red Hat Text",sans-serif;margin:6px 0}
+.vchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;color:#fff}
+.empty{padding:28px 16px;color:var(--mute)}
+.more{display:block;margin:14px auto}
+#ed{position:fixed;inset:0;background:rgba(5,10,25,.6);display:none;place-items:center;padding:16px;z-index:9}
+#ed.on{display:grid}
+#ed form{background:var(--panel);border-radius:14px;width:min(680px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px;display:grid;gap:12px}
+#ed label{display:grid;gap:4px;font-size:14px;font-weight:600}
+#ed .q{font-weight:400;font-size:14px;background:var(--bg);border-left:3px solid var(--acc);padding:8px 12px;border-radius:4px;max-height:160px;overflow:auto;white-space:pre-wrap}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;display:none;z-index:10}
+footer{font-size:13px;color:var(--mute)}
+footer .wrap{padding-bottom:32px}
+@media(max-width:900px){header .wrap,main.wrap{grid-template-columns:minmax(0,1fr)}.list{max-height:none}}
+@media(max-width:520px){.g2{grid-template-columns:minmax(0,1fr)}.fig b{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div>
+    <h1>@TMBSPACESHIPS claim ledger</h1>
+    <p>Every recoverable post from the account, beside a ledger where each claim is tied to the posts it comes from, given a verdict, and backed by sources.</p>
+  </div>
+  <div>
+    <div class="figs">
+      <div class="fig"><b id="fT">…</b><span>posts in archive</span></div>
+      <div class="fig"><b id="fC">0</b><span>claims logged</span></div>
+      <div class="fig"><b id="fR">0</b><span>resolved</span></div>
+    </div>
+    <div class="vbar" id="vbar"></div>
+    <div class="vleg" id="vleg"></div>
+  </div>
+</div></header>
+<div class="src"><div class="wrap">
+  Source: Internet Archive item <a href="https://archive.org/details/tmbspaceships">tmbspaceships</a> (a scraped capture uploaded 18 Mar 2026, covering Nov 2022 to 27 Feb 2026), parsed from its OCR text. The capture lists 1,645 posts; this view recovered the ones whose header survived OCR. Wording can contain OCR errors, so check quotes against the original on X with the “Find on X” link before citing them. Posts after Feb 2026 are not included.
+</div></div>
+<main class="wrap">
+  <section class="col" aria-labelledby="h-tw">
+    <div class="hd">
+      <h2 id="h-tw">Posts</h2>
+      <div class="row">
+        <input type="search" id="q" placeholder="Search words, or #123 for a post" aria-label="Search posts">
+        <select id="yr" aria-label="Year"><option value="">All years</option></select>
+      </div>
+      <div class="row">
+        <select id="kind" aria-label="Post type"><option value="">Posts and replies</option><option value="o">Posts only</option><option value="r">Replies only</option></select>
+        <select id="ord" aria-label="Order"><option value="n">Newest first</option><option value="o">Oldest first</option></select>
+        <label class="meta"><input type="checkbox" id="onlyC" style="min-height:auto"> Only with claims</label>
+      </div>
+      <div class="meta" id="tmeta">Loading archive…</div>
+    </div>
+    <div class="list" id="tws"></div>
+  </section>
+  <section class="col" aria-labelledby="h-cl">
+    <div class="hd">
+      <h2 id="h-cl">Claims</h2>
+      <div class="row">
+        <input type="search" id="cq" placeholder="Search claims" aria-label="Search claims">
+        <select id="cv" aria-label="Verdict"><option value="">All verdicts</option></select>
+      </div>
+      <div class="row">
+        <button class="p s" id="newC" type="button">New claim</button>
+        <button class="s" id="cpy" type="button">Copy ledger as Markdown</button>
+      </div>
+      <div class="meta" id="cmeta">Connecting to the ledger…</div>
+    </div>
+    <div class="list" id="cls"></div>
+  </section>
+</main>
+<footer><div class="wrap">Verdict scale: open (not yet examined) · investigating · supported (independent evidence agrees) · partly supported · contradicted (evidence disagrees) · unverifiable (no test is possible with public evidence). The ledger is shared with anyone you share this page with who has edit access.</div></footer>
+
+<div id="ed" role="dialog" aria-modal="true" aria-labelledby="edh">
+  <form id="edf">
+    <h2 id="edh" style="font-size:24px">Claim</h2>
+    <div class="q" id="edq" hidden></div>
+    <label>Claim, stated precisely and testably<textarea id="eS" rows="3" required></textarea></label>
+    <div class="g2">
+      <label>Category<select id="eK"></select></label>
+      <label>Verdict<select id="eV"></select></label>
+    </div>
+    <label>Source posts (post numbers, comma-separated)<input id="eT" placeholder="e.g. 298, 433"></label>
+    <label>Notes and reasoning<textarea id="eN" rows="5"></textarea></label>
+    <label>Evidence links, one per line<textarea id="eL" rows="3" placeholder="https://"></textarea></label>
+    <div class="row" style="justify-content:space-between">
+      <button type="button" id="eDel">Delete</button>
+      <span class="row"><button type="button" id="eX">Cancel</button><button class="p" type="submit" id="eOK">Save</button></span>
+    </div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const V=[["open","Open","var(--v-open)"],["inv","Investigating","var(--v-inv)"],["sup","Supported","var(--v-sup)"],["part","Partly supported","var(--v-part)"],["con","Contradicted","var(--v-con)"],["unv","Unverifiable","var(--v-unv)"]];
+const VM=Object.fromEntries(V.map(v=>[v[0],v]));
+const K=[["bio","Biographical / career"],["hist","Historical event"],["prog","Covert program"],["phys","Physics / engineering"],["pred","Prediction"],["other","Other"]];
+const KM=Object.fromEntries(K);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtD=d=>{if(!d)return"undated";const[y,m,dd]=d.split("-").map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})};
+let T=[],TI={},C=[],shown=40,db=null,edId=null;
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)};
+
+$("cv").innerHTML+=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
+$("eV").innerHTML=V.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join("");
+$("eK").innerHTML=K.map(k=>`<option value="${k[0]}">${k[1]}</option>`).join("");
+
+const claimsFor=i=>C.filter(c=>(c.tweets||[]).includes(i));
+
+function renderTweets(reset){
+  if(reset)shown=40;
+  const raw=$("q").value.trim(),yr=$("yr").value,kind=$("kind").value,onlyC=$("onlyC").checked;
+  let L=T,terms=[];
+  const m=raw.match(/^#(\d+)$/);
+  if(m)L=T.filter(t=>t.i==+m[1]);
+  else{
+    terms=raw.toLowerCase().split(/\s+/).filter(Boolean);
+    L=T.filter(t=>(!yr||(t.d||"").startsWith(yr))&&(!kind||(kind=="r"?t.r:!t.r))&&terms.every(w=>t.t.toLowerCase().includes(w)));
+  }
+  if(onlyC){const s=new Set(C.flatMap(c=>c.tweets||[]));L=L.filter(t=>s.has(t.i))}
+  L=[...L].sort((a,b)=>{const x=(a.d||"")<(b.d||"")?-1:(a.d||"")>(b.d||"")?1:a.i-b.i;return $("ord").value=="n"?-x:x});
+  $("tmeta").textContent=`${L.length.toLocaleString()} of ${T.length.toLocaleString()} posts`;
+  const hl=s=>{let h=esc(s);for(const w of terms){if(w.length<2)continue;h=h.replace(new RegExp("("+esc(w).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>")}return h};
+  const html=L.slice(0,shown).map(t=>{
+    const cs=claimsFor(t.i),q=encodeURIComponent(`from:TMBSPACESHIPS "${t.t.split(" ").slice(0,7).join(" ")}"`);
+    return `<article class="tw${m?" hit":""}" id="t${t.i}"><div class="row meta"><b>#${t.i}</b><span>${esc(fmtD(t.d))}</span>${t.r?`<span>replying to ${esc(t.r)}</span>`:""}${t.a?`<span class="tag">repost of @${esc(t.a)}</span>`:""}</div>
+<p>${t.t?hl(t.t):'<span class="meta">(no text recovered: likely media only)</span>'}</p>
+<div class="row">${cs.map(c=>`<span class="tag c" data-c="${esc(c.id)}" title="${esc(c.statement)}"><span class="dot" style="background:#fff"></span>${esc(VM[c.verdict]?.[1]||"Open")}</span>`).join("")}
+<button class="s" data-log="${t.i}" type="button">Log claim</button><a class="meta" href="https://x.com/search?q=${q}&f=live">Find on X</a></div></article>`}).join("");
+  $("tws").innerHTML=(html||'<div class="empty">No posts match.</div>')+(L.length>shown?`<button class="more" id="more" type="button">Show 40 more</button>`:"");
+}
+
+function renderClaims(){
+  const q=$("cq").value.trim().toLowerCase(),v=$("cv").value;
+  const L=C.filter(c=>(!v||c.verdict==v)&&(!q||[c.statement,c.notes,c.sources].join(" ").toLowerCase().includes(q))).sort((a,b)=>(b.updated||0)-(a.updated||0));
+  $("cls").innerHTML=L.map(c=>{const vv=VM[c.verdict]||V[0];return `<div class="cl" data-c="${esc(c.id)}" tabindex="0" role="button"><div class="row"><span class="vchip" style="background:${vv[2]}">${vv[1]}</span><span class="tag">${esc(KM[c.category]||"Other")}</span><span class="meta">${(c.tweets||[]).map(i=>"#"+i).join(" ")}</span></div><h3>${esc(c.statement)}</h3>${c.notes?`<div class="meta">${esc(c.notes.slice(0,180))}${c.notes.length>180?"…":""}</div>`:""}</div>`}).join("")||`<div class="empty">${C.length?"No claims match.":"No claims yet. Press “Log claim” on any post to start."}</div>`;
+  const n={};V.forEach(x=>n[x[0]]=0);C.forEach(c=>n[c.verdict in n?c.verdict:"open"]++);
+  $("fC").textContent=C.length;$("fR").textContent=n.sup+n.part+n.con+n.unv;
+  $("vbar").innerHTML=C.length?V.map(x=>n[x[0]]?`<i style="width:${n[x[0]]/C.length*100}%;background:${x[2]}" title="${x[1]}: ${n[x[0]]}"></i>`:"").join(""):"";
+  $("vleg").innerHTML=V.map(x=>`<em><span class="dot" style="background:${x[2]}"></span>${x[1]} ${n[x[0]]}</em>`).join("");
+}
+
+function openEd(c,tid){
+  edId=c?c.id:null;
+  const ids=c?c.tweets||[]:tid?[tid]:[];
+  const q=ids.map(i=>TI[i]).filter(Boolean);
+  $("edq").hidden=!q.length;$("edq").innerHTML=q.map(t=>`<b>#${t.i} · ${esc(fmtD(t.d))}</b>\n${esc(t.t)}`).join("\n\n");
+  $("eS").value=c?.statement||"";$("eK").value=c?.category||"bio";$("eV").value=c?.verdict||"open";
+  $("eT").value=ids.join(", ");$("eN").value=c?.notes||"";$("eL").value=c?.sources||"";
+  $("eDel").hidden=!c;$("edh").textContent=c?"Edit claim":"New claim";
+  $("ed").classList.add("on");$("eS").focus();
+}
+const closeEd=()=>$("ed").classList.remove("on");
+
+$("edf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db){toast("The ledger is not connected, so nothing can be saved.");return}
+  const id=edId||"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const old=C.find(c=>c.id==id);
+  const doc={statement:$("eS").value.trim(),category:$("eK").value,verdict:$("eV").value,
+    tweets:[...new Set($("eT").value.split(/[\s,#]+/).map(Number).filter(n=>n&&TI[n]))],
+    notes:$("eN").value.trim(),sources:$("eL").value.trim(),created:old?.created||Date.now(),updated:Date.now()};
+  $("eOK").disabled=true;
+  try{await db.doc("claims/"+id).set(doc);closeEd();toast("Saved")}
+  catch(err){toast("Could not save: "+(err?.message||err))}
+  $("eOK").disabled=false;
+});
+$("eDel").addEventListener("click",async()=>{
+  if(!edId||!db)return;
+  if($("eDel").dataset.arm!="1"){$("eDel").dataset.arm="1";$("eDel").textContent="Press again to delete";return}
+  try{await db.doc("claims/"+edId).delete();closeEd();toast("Deleted")}catch(err){toast("Could not delete: "+(err?.message||err))}
+});
+$("ed").addEventListener("transitionend",()=>{});
+const resetDel=()=>{$("eDel").dataset.arm="";$("eDel").textContent="Delete"};
+$("eX").addEventListener("click",()=>{closeEd();resetDel()});
+$("ed").addEventListener("click",e=>{if(e.target.id=="ed"){closeEd();resetDel()}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("ed").classList.contains("on")){closeEd();resetDel()}});
+
+const openClaim=id=>{const c=C.find(x=>x.id==id);if(c){resetDel();openEd(c)}};
+$("tws").addEventListener("click",e=>{
+  const b=e.target.closest("[data-log]");if(b){resetDel();openEd(null,+b.dataset.log);return}
+  const c=e.target.closest("[data-c]");if(c){openClaim(c.dataset.c);return}
+  if(e.target.id=="more"){shown+=40;renderTweets()}
+});
+$("cls").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c)openClaim(c.dataset.c)});
+$("cls").addEventListener("keydown",e=>{if(e.key=="Enter"){const c=e.target.closest("[data-c]");if(c)openClaim(c.dataset.c)}});
+$("newC").addEventListener("click",()=>{resetDel();openEd(null)});
+["q","yr","kind","ord","onlyC"].forEach(id=>$(id).addEventListener(id=="q"?"input":"change",()=>renderTweets(true)));
+["cq","cv"].forEach(id=>$(id).addEventListener(id=="cq"?"input":"change",renderClaims));
+$("cpy").addEventListener("click",async()=>{
+  const md="# @TMBSPACESHIPS claim ledger\n\n"+C.map(c=>`## ${c.statement}\n- Verdict: ${VM[c.verdict]?.[1]||"Open"}\n- Category: ${KM[c.category]||"Other"}\n- Source posts: ${(c.tweets||[]).map(i=>`#${i} (${TI[i]?.d||"?"})`).join(", ")}\n`+(c.tweets||[]).map(i=>TI[i]?`> ${TI[i].t}\n`:"").join("")+(c.notes?`\n${c.notes}\n`:"")+(c.sources?`\nEvidence:\n${c.sources.split("\n").map(s=>"- "+s).join("\n")}\n`:"")).join("\n");
+  try{await navigator.clipboard.writeText(md);toast("Ledger copied")}catch{toast("Copy was refused by the browser")}
+});
+
+fetch("tweets.json").then(r=>r.json()).then(d=>{
+  T=d;TI=Object.fromEntries(d.map(t=>[t.i,t]));
+  $("fT").textContent=d.length.toLocaleString();
+  const ys=[...new Set(d.map(t=>(t.d||"").slice(0,4)).filter(Boolean))].sort().reverse();
+  $("yr").innerHTML+=ys.map(y=>`<option>${y}</option>`).join("");
+  renderTweets(true);renderClaims();
+}).catch(()=>{$("tmeta").textContent="The archive file could not be loaded."});
+renderClaims();
+
+const timer=setTimeout(()=>{$("cmeta").textContent="The ledger did not answer. Claims can be read and saved only when signed in to claude.ai."},10000);
+window.claude?.use?.("db").then(d=>{
+  if(!d){clearTimeout(timer);$("cmeta").textContent="The ledger is unavailable in this view (sign in to claude.ai to read and save claims).";return}
+  db=d;
+  db.collection("claims").onSnapshot(s=>{
+    clearTimeout(timer);
+    C=s.docs.map(x=>({id:x.id,...x.data()}));
+    $("cmeta").textContent=`${C.length} claim${C.length==1?"":"s"} · shared ledger, live`;
+    renderClaims();if(T.length)renderTweets();
+  },err=>{clearTimeout(timer);$("cmeta").textContent="Could not read the ledger: "+(err?.message||err)});
+}).catch(()=>{clearTimeout(timer);$("cmeta").textContent="The ledger is unavailable in this view."});
+}
+</script>
+</body>
+</html>
